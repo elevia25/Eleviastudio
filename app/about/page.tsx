@@ -37,7 +37,7 @@ export default function About() {
         eyebrow="The people behind the perspective"
         title="A creative studio with a thing for meaningful ideas."
         description="We’re Elevia Studio — a creative branding and marketing agency bringing ideas, people and businesses together through thoughtful strategy, storytelling and execution."
-        image="/poster-01.jpeag"
+        image="/poster-01.jpeg"
       />
       <section className="studio-wrap studio-section split">
         <div>
