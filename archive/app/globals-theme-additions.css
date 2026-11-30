@@ -1,0 +1,138 @@
+:root {
+  --color-bg: #263941;
+  --color-bg2: #232e34;
+  --color-surface: #2b3b42;
+  --color-gold: #e2c9a5;
+  --color-white: #ffffff;
+  --color-muted: rgba(255, 255, 255, 0.62);
+  --color-border: rgba(226, 201, 165, 0.18);
+
+  --ink: var(--color-bg2);
+  --rust: var(--color-gold);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg2);
+}
+
+body {
+  background: var(--color-bg2);
+  color: var(--color-white);
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-bg2);
+}
+
+.mag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.mag-btn-gold {
+  background: var(--color-gold);
+  color: var(--color-bg2);
+}
+
+.mag-btn-gold:hover {
+  background: var(--color-white);
+  color: var(--color-bg2);
+}
+
+.mag-btn-outline {
+  border: 1px solid var(--color-border);
+  color: var(--color-white);
+}
+
+.mag-btn-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: rgba(226, 201, 165, 0.06);
+}
+
+.mq {
+  display: flex;
+  width: max-content;
+  animation: elevia-marquee 26s linear infinite;
+}
+
+@keyframes elevia-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.svc-card::before,
+.proj-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(226, 201, 165, 0.16), transparent 45%);
+  transition: opacity 0.5s ease;
+}
+
+.svc-card:hover::before,
+.proj-card:hover::before {
+  opacity: 1;
+}
+
+.svc-bar {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--color-gold);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc-card:hover .svc-bar {
+  transform: scaleX(1);
+}
+
+.proj-card {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+.proj-card-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scaleY(0.92);
+  background: linear-gradient(135deg, var(--color-bg2) 0%, var(--color-surface) 50%, rgba(226, 201, 165, 0.16) 100%);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.proj-card-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(226, 201, 165, 0.08), transparent 42%);
+  transition: opacity 0.5s ease;
+}
+
+.proj-card:hover .proj-card-bg {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.proj-card:hover .proj-card-overlay {
+  opacity: 1;
+}

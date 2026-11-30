@@ -1,33 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { ReactNode } from "react";
+import { Header, Footer, JsonLd } from "../components/studio/shared";
+import { siteUrl, studio } from "../components/studio/data";
+import Analytics from "../components/studio/analytics";
 import "./globals.css";
-import CustomCursor from "../components/ui/CustomCursor1";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+import "./studio.css";
 export const metadata: Metadata = {
-  title: "Elevia Studio | Branding & Growth Agency",
-  description: "Premium branding, launch experiences, and growth marketing for modern companies.",
+  metadataBase: new URL(siteUrl),
+  title: "Elevia Studio | Creative Branding & Marketing Agency",
+  description:
+    "Elevia Studio brings branding, marketing strategy and creative content together to help businesses build a distinctive presence and connect with the right audience.",
+  icons: { icon: "/favicon-32x32.png" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -36,13 +24,47 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col cursor-none">
-        <CustomCursor />
-        {children}
+      <body>
+        <div className="studio-site" id="top">
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          <Header />
+          <main id="main-content">{children}</main>
+          <Footer />
+          <Analytics id={process.env.NEXT_PUBLIC_GA_ID} />
+        </div>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": siteUrl + "/#organization",
+                name: studio.name,
+                url: siteUrl,
+                logo: siteUrl + " /elevia_logo.png",
+                email: studio.email,
+                telephone: studio.phone,
+                sameAs: [
+                  studio.instagram,
+                  ...(studio.linkedin ? [studio.linkedin] : []),
+                ],
+              },
+              {
+                "@type": "WebSite",
+                "@id": siteUrl + "/#website",
+                name: studio.name,
+                url: siteUrl,
+                publisher: { "@id": siteUrl + "/#organization" },
+              },
+            ],
+          }}
+        />
       </body>
     </html>
   );

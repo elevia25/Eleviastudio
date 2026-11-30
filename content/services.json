@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "brand-strategy",
+    "name": "Brand Strategy & Building",
+    "preview": "Build a brand with a clear point of view, a distinct voice and a direction people can recognise.",
+    "heading": "Build a brand that means something.",
+    "description": "A strong brand starts with clarity. We help businesses define what they stand for, how they communicate and what makes them recognisable.",
+    "deliverables": [
+      "Brand discovery and research",
+      "Brand positioning and differentiation",
+      "Brand messaging and storytelling",
+      "Brand voice and communication direction",
+      "Brand-building strategy",
+      "Brand consistency across touchpoints"
+    ],
+    "image": "/poster-01.jpeg",
+    "cta": "Explore Brand Building"
+  },
+  {
+    "slug": "digital-marketing",
+    "name": "Digital Marketing",
+    "preview": "Bring your business closer to the right audience through thoughtful digital strategies and platform-led execution.",
+    "heading": "Put your business where the conversation is.",
+    "description": "We create digital marketing strategies that connect businesses with relevant audiences through the right platforms, communication and campaigns.",
+    "deliverables": [
+      "Digital marketing strategy",
+      "Platform-specific planning",
+      "Audience research",
+      "Campaign planning and execution",
+      "Digital communication",
+      "Campaign evaluation"
+    ],
+    "image": null,
+    "cta": "Explore Digital Marketing"
+  },
+  {
+    "slug": "social-media",
+    "name": "Social Media Management",
+    "preview": "Create a consistent, recognisable and engaging presence across the platforms where your audience spends time.",
+    "heading": "Make every scroll count for something.",
+    "description": "Social media is where businesses build familiarity, share their perspective and create meaningful connections with their audiences. We manage social media with a balance of strategy, creativity and consistency.",
+    "deliverables": [
+      "Social media strategy",
+      "Content calendars",
+      "Platform management",
+      "Content planning and publishing",
+      "Community engagement",
+      "Performance reporting"
+    ],
+    "image": null,
+    "cta": "Explore Social Media"
+  },
+  {
+    "slug": "content-creation",
+    "name": "Content Strategy & Creation",
+    "preview": "Turn ideas into purposeful content through research, concepts, storytelling, scripts and creative execution.",
+    "heading": "Words that work. Stories that stay.",
+    "description": "Great content starts with understanding what needs to be said, who needs to hear it and how to make it worth paying attention to. We turn business ideas into content people can understand, enjoy and connect with.",
+    "deliverables": [
+      "Content research",
+      "Content pillars and planning",
+      "Creative concepts",
+      "Reel and video scripts",
+      "Carousel and static post copy",
+      "Captions and storytelling",
+      "Content direction and execution"
+    ],
+    "image": "/poster-02.jpeg",
+    "cta": "Explore Content"
+  },
+  {
+    "slug": "campaigns",
+    "name": "Campaigns & Promotions",
+    "preview": "Make launches, products, services and important moments worth noticing through creative campaigns.",
+    "heading": "Make a moment. Make it memorable.",
+    "description": "Whether it’s a product launch, a new service, a festive moment or an important business announcement, we create campaigns that give people a reason to pay attention.",
+    "deliverables": [
+      "Campaign concepts",
+      "Launch campaigns",
+      "Product and service promotions",
+      "Festival and seasonal campaigns",
+      "Creative campaign assets",
+      "Campaign communication"
+    ],
+    "image": null,
+    "cta": "Explore Campaigns"
+  },
+  {
+    "slug": "digital-advertising",
+    "name": "Digital Advertising & Growth",
+    "preview": "Reach relevant audiences through structured digital advertising, campaign monitoring and ongoing optimisation.",
+    "heading": "Reach the right people with the right message.",
+    "description": "We support businesses in reaching relevant audiences through structured digital advertising and ongoing campaign optimisation.",
+    "deliverables": [
+      "Advertising strategy",
+      "Audience targeting",
+      "Creative and copy direction",
+      "Campaign monitoring",
+      "Optimisation and evaluation"
+    ],
+    "image": null,
+    "cta": "Let’s Discuss Your Goals"
+  }
+]
