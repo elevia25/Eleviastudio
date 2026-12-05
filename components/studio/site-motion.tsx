@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-/** Enhance explicitly chosen content; the HTML remains visible without motion. */
+/** Section entrances with visible pacing and an accessible, static fallback. */
 export default function SiteMotion() {
   const pathname = usePathname();
-  const revealedRef = useRef(new WeakSet<HTMLElement>());
 
   useEffect(() => {
     if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
@@ -14,10 +13,16 @@ export default function SiteMotion() {
     const root = document.querySelector(".studio-site");
     if (!root) return;
 
-    const revealed = revealedRef.current;
+    const revealed = new WeakSet<HTMLElement>();
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations = new Map<HTMLElement, Animation>();
+    const pending = new Set<HTMLElement>();
     let observer: IntersectionObserver | undefined;
+
+    const show = (element: HTMLElement) => {
+      delete element.dataset.revealPending;
+      pending.delete(element);
+    };
 
     const finishAnimations = () => {
       animations.forEach((animation) => animation.cancel());
@@ -25,34 +30,35 @@ export default function SiteMotion() {
     };
 
     const reveal = (element: HTMLElement) => {
+      if (document.hidden) return;
       observer?.unobserve(element);
+      show(element);
       if (revealed.has(element)) return;
       revealed.add(element);
 
-      // Never interrupt keyboard interaction, reading an anchor target, or a
-      // background tab. A preference change also restores the final state.
-      if (
-        preference.matches || document.hidden ||
-        element.contains(document.activeElement) ||
-        element.closest(":target") || element.querySelector(":target")
-      ) return;
+      // Focused controls stay immediately usable, even during an entrance.
+      if (preference.matches || element.contains(document.activeElement)) return;
 
       const mode = element.dataset.reveal;
       const isImage = mode === "image";
       const isFade = mode === "fade";
-      const distance = window.matchMedia("(max-width: 680px)").matches ? 10 : 18;
+      const isReading = mode === "reading";
+      const isForm = mode === "form";
+      const isMobile = window.matchMedia("(max-width: 680px)").matches;
+      const distance = isReading || isForm ? 20 : isMobile ? 30 : 48;
       const group = element.closest("[data-reveal-group]");
       const siblings = group
         ? [...group.querySelectorAll<HTMLElement>("[data-reveal]")]
         : [];
       const index = Math.max(0, siblings.indexOf(element));
-      // A short lead between neighbours suggests order without delaying access.
-      const delay = Math.min(index % 3, 2) * 65;
-      const from: Keyframe = { opacity: isFade || isImage ? 0.55 : 0.35 };
+      const delay = Math.min(index % 3, 2) * 150;
+      const from: Keyframe = { opacity: 0 };
       const to: Keyframe = { opacity: 1 };
       if (isImage) {
-        from.scale = "0.985";
+        from.scale = "0.94";
         to.scale = "1";
+        from.translate = "0 24px";
+        to.translate = "0 0";
       } else if (!isFade) {
         from.translate = `0 ${distance}px`;
         to.translate = "0 0";
@@ -61,9 +67,9 @@ export default function SiteMotion() {
       // Individual translate/scale preserve existing image rotations and hover
       // transforms. No layout properties or ongoing scroll handlers animate.
       const animation = element.animate([from, to], {
-        duration: isFade ? 360 : isImage ? 680 : 560,
+        duration: isFade ? 1100 : isImage ? 1500 : isReading || isForm ? 1150 : 1300,
         delay,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        easing: "cubic-bezier(0.42, 0, 0.58, 1)",
         fill: "backwards",
       });
       animations.set(element, animation);
@@ -76,20 +82,29 @@ export default function SiteMotion() {
       elements.forEach((element) => {
         // Horizontal project cards already have their own alternating entrances.
         if (element.closest(".project-rail")) return;
-        if (!revealed.has(element)) observer?.observe(element);
+        if (revealed.has(element) || pending.has(element) || !observer) return;
+        // Do not hide content already passed on a restored scroll position.
+        if (element.getBoundingClientRect().bottom <= 0 || element.contains(document.activeElement)) {
+          revealed.add(element);
+          return;
+        }
+        pending.add(element);
+        element.dataset.revealPending = "true";
+        observer.observe(element);
       });
     };
 
     const configure = () => {
       observer?.disconnect();
       finishAnimations();
+      pending.forEach(show);
       observer = undefined;
       if (preference.matches) return;
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) reveal(entry.target as HTMLElement);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) reveal(entry.target as HTMLElement);
         });
-      }, { rootMargin: "0px 0px -24px 0px", threshold: 0 });
+      }, { threshold: 0.2 });
       register(root);
     };
 
@@ -104,8 +119,12 @@ export default function SiteMotion() {
         });
         record.removedNodes.forEach((node) => {
           if (!(node instanceof HTMLElement)) return;
-          if (node.matches("[data-reveal]")) observer?.unobserve(node);
-          node.querySelectorAll("[data-reveal]").forEach((element) => observer?.unobserve(element));
+          const removed = [...node.querySelectorAll<HTMLElement>("[data-reveal]")];
+          if (node.matches("[data-reveal]")) removed.push(node);
+          removed.forEach((element) => {
+            observer?.unobserve(element);
+            show(element);
+          });
           animations.forEach((animation, element) => {
             if (node.contains(element)) {
               animation.cancel();
@@ -118,6 +137,13 @@ export default function SiteMotion() {
     mutations.observe(root, { childList: true, subtree: true });
 
     const onFocus = (event: FocusEvent) => {
+      pending.forEach((element) => {
+        if (event.target instanceof Node && element.contains(event.target)) {
+          observer?.unobserve(element);
+          revealed.add(element);
+          show(element);
+        }
+      });
       animations.forEach((animation, element) => {
         if (event.target instanceof Node && element.contains(event.target)) {
           animation.cancel();
@@ -127,6 +153,7 @@ export default function SiteMotion() {
     };
     const onVisibilityChange = () => {
       if (document.hidden) finishAnimations();
+      else configure();
     };
     root.addEventListener("focusin", onFocus);
     document.addEventListener("visibilitychange", onVisibilityChange);
@@ -135,6 +162,7 @@ export default function SiteMotion() {
       observer?.disconnect();
       mutations.disconnect();
       finishAnimations();
+      pending.forEach(show);
       preference.removeEventListener("change", configure);
       root.removeEventListener("focusin", onFocus);
       document.removeEventListener("visibilitychange", onVisibilityChange);

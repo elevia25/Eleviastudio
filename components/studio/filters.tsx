@@ -15,7 +15,7 @@ export default function Filters({ items, label }: {
 
   return (
     <>
-      <div className="filters" role="group" aria-label={label}>
+      <div className="filters" role="group" aria-label={label} data-reveal="fade">
         {["", ...categories].map((category) => (
           <button key={category} type="button" aria-pressed={active === category} onClick={() => setActive(category)}>
             {category || "All " + (isProjects ? "Work" : "Insights")}

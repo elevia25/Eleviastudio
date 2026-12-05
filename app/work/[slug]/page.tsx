@@ -70,6 +70,7 @@ export default async function CaseStudy({
         {p.url && (
           <a
             className="studio-button"
+            data-reveal="up"
             href={p.url}
             target="_blank"
             rel="noreferrer"

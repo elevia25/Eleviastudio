@@ -77,7 +77,7 @@ export default async function Article({
           alt="Elevia Studio portfolio creative materials"
         />
         <div className="article-body">
-          <nav className="toc" aria-label="Article contents">
+          <nav className="toc" aria-label="Article contents" data-reveal="up">
             <h2>In this article</h2>
             {a.sections.map(([title], i) => (
               <a key={title} href={"#part-" + (i + 1)}>
@@ -86,7 +86,7 @@ export default async function Article({
             ))}
           </nav>
           {a.sections.map(([title, text], i) => (
-            <section key={title} id={"part-" + (i + 1)}>
+            <section key={title} id={"part-" + (i + 1)} data-reveal="reading">
               <h2>{title}</h2>
               <p>{text}</p>
             </section>
@@ -96,7 +96,7 @@ export default async function Article({
           </TextLink>
           <br />
           <TextLink href="/work">See selected work</TextLink>
-          <aside className="article-author">
+          <aside className="article-author" data-reveal="fade">
             <strong>About Elevia Studio</strong>
             <p>
               A 360° creative branding and marketing agency bringing strategy,
@@ -104,7 +104,7 @@ export default async function Article({
             </p>
             <TextLink href="/about">Meet Elevia</TextLink>
           </aside>
-          <div className="share-links">
+          <div className="share-links" data-reveal="fade">
             <span>Share this article</span>
             <a
               href={

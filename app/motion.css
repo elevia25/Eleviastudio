@@ -1,4 +1,9 @@
-/* Short feedback for controls; entrances are opt-in in SiteMotion. */
+/* Prepare entrances only after JS is ready; reduced motion and no JS stay visible. */
+[data-reveal][data-reveal-pending=true] {
+    opacity: 0
+}
+
+/* Control feedback stays quick while section entrances use a slower cadence. */
 .studio-site {
     --motion-fast: 180ms;
     --motion-ease: cubic-bezier(.22, 1, .36, 1)
@@ -123,6 +128,10 @@
 }
 
 @media(prefers-reduced-motion:reduce) {
+    [data-reveal][data-reveal-pending=true] {
+        opacity: 1
+    }
+
     .studio-button:hover,
     .studio-button:active,
     .studio-button>span,
