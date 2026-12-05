@@ -51,12 +51,12 @@ export default function ProjectRail({ items }: { items: RailItem[] }) {
       entranceObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.12) return;
             (entry.target as HTMLElement).dataset.visible = "true";
             entranceObserver?.unobserve(entry.target);
           });
         },
-        { threshold: 0.12 },
+        { threshold: 0.12, rootMargin: "0px 0px -64px 0px" },
       );
       rail.dataset.animated = "true";
       rail.querySelectorAll<HTMLElement>(".project-rail-item").forEach((item) => {
@@ -102,7 +102,7 @@ export default function ProjectRail({ items }: { items: RailItem[] }) {
 
   return (
     <div className="project-carousel">
-      <div className="project-rail-toolbar">
+      <div className="project-rail-toolbar" data-reveal="up">
         <span className="project-rail-count">
           {String(items.length).padStart(2, "0")} {items.length === 1 ? "project" : "projects"}
         </span>
@@ -126,7 +126,10 @@ export default function ProjectRail({ items }: { items: RailItem[] }) {
         onKeyDown={onKeyDown}
         onFocusCapture={(event) => {
           const item = (event.target as HTMLElement).closest<HTMLElement>(".project-rail-item");
-          if (item) item.dataset.visible = "true";
+          if (item) {
+            item.style.transition = "none";
+            item.dataset.visible = "true";
+          }
         }}
       >
         <div className="project-rail-list" role="list">

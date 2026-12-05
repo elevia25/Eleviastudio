@@ -83,7 +83,7 @@ export default function Home() {
             </span>
           </div>
         </div>
-        <div className="studio-wrap hero-bottom">
+        <div className="studio-wrap hero-bottom" data-reveal="fade">
           <span>A 360° creative branding & marketing agency</span>
           <span>From Curation to Elevation.</span>
         </div>
@@ -142,7 +142,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="section-action">
+        <div className="section-action" data-reveal="up">
           <Button href="/services">Explore Everything We Do</Button>
         </div>
       </section>
@@ -154,7 +154,7 @@ export default function Home() {
             description="A glimpse into the businesses we’ve worked with, the stories we’ve helped tell and the ideas we’ve brought to life."
           />
           <ProjectGrid />
-          <div className="section-action">
+          <div className="section-action" data-reveal="up">
             <Button href="/work">Explore Our Work</Button>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function Home() {
           description="Marketing is always moving. We share the ideas, observations and perspectives that make us look at brands and business differently."
         />
         <ArticleGrid />
-        <div className="section-action">
+        <div className="section-action" data-reveal="up">
           <Button href="/insights">Explore All Insights</Button>
         </div>
       </section>

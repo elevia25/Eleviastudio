@@ -212,7 +212,7 @@ export function Footer() {
             <ContactLinks />
           </div>
         </div>
-        <div className="footer-bottom">
+        <div className="footer-bottom" data-reveal="fade">
           <span>
             © {new Date().getFullYear()} Elevia Studio. All rights reserved.
           </span>
@@ -246,7 +246,7 @@ export function Approach() {
             </article>
           ))}
         </div>
-        <p className="approach-end">
+        <p className="approach-end" data-reveal="fade">
           From Curation to Elevation. That’s the way we see it.
         </p>
       </div>
@@ -284,7 +284,7 @@ export function ProjectVisual({ project: p, reveal = false }: { project: Project
 export function ProjectCard({ project: p }: { project: Project }) {
   return (
     <article className="project-card">
-      <Link className="project-link" href={p.slug}>
+      <Link className="project-link" href={p.url || "#"}>
         <ProjectVisual project={p} />
         <div className="project-info">
           <div>
@@ -293,11 +293,11 @@ export function ProjectCard({ project: p }: { project: Project }) {
             <p>{p.description}</p>
             <small>{p.services.join(" · ")}</small>
           </div>
-          <span className="round-link" aria-hidden="true">
+          {p?.url && <span className="round-link" aria-hidden="true">
             ↗
-          </span>
+          </span>}
         </div>
-        <span className="card-link">View project →</span>
+        {p?.url &&<span className="card-link">View project →</span>}
       </Link>
     </article>
   );
