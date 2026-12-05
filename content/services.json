@@ -52,7 +52,7 @@
   },
   {
     "slug": "content-creation",
-    "name": "Content Strategy & Creation",
+    "name": "Content Strategy",
     "preview": "Turn ideas into purposeful content through research, concepts, storytelling, scripts and creative execution.",
     "heading": "Words that work. Stories that stay.",
     "description": "Great content starts with understanding what needs to be said, who needs to hear it and how to make it worth paying attention to. We turn business ideas into content people can understand, enjoy and connect with.",
@@ -84,21 +84,5 @@
     ],
     "image": null,
     "cta": "Explore Campaigns"
-  },
-  {
-    "slug": "digital-advertising",
-    "name": "Digital Advertising & Growth",
-    "preview": "Reach relevant audiences through structured digital advertising, campaign monitoring and ongoing optimisation.",
-    "heading": "Reach the right people with the right message.",
-    "description": "We support businesses in reaching relevant audiences through structured digital advertising and ongoing campaign optimisation.",
-    "deliverables": [
-      "Advertising strategy",
-      "Audience targeting",
-      "Creative and copy direction",
-      "Campaign monitoring",
-      "Optimisation and evaluation"
-    ],
-    "image": null,
-    "cta": "Let’s Discuss Your Goals"
   }
 ]

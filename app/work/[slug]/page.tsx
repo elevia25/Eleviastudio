@@ -33,13 +33,13 @@ export default async function CaseStudy({
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <>
-      <div className="studio-wrap detail-top">
+      <div className="studio-wrap detail-top" data-reveal-group>
         <Breadcrumb section="Our Work" href="/work" title={p.name} />
         <Eyebrow>{p.industry}</Eyebrow>
-        <h1>{p.name}</h1>
-        <p className="lead">{p.description}</p>
+        <h1 data-reveal="up">{p.name}</h1>
+        <p className="lead" data-reveal="fade">{p.description}</p>
         <p className="mini-label">{p.services.join(" · ")}</p>
-        <ProjectVisual project={p} />
+        <ProjectVisual project={p} reveal />
       </div>
       <section className="studio-wrap studio-section case-body">
         {[
@@ -53,7 +53,7 @@ export default async function CaseStudy({
         ]
           .filter(([, v]) => v)
           .map(([t, v]) => (
-            <div className="case-row" key={t}>
+            <div className="case-row" key={t} data-reveal="fade">
               <h2>{t}</h2>
               <p>{v}</p>
             </div>
@@ -61,6 +61,7 @@ export default async function CaseStudy({
         {p.assets.map((asset: string) => (
           <img
             key={asset}
+            data-reveal="image"
             loading="lazy"
             src={asset}
             alt={p.name + " creative work"}
@@ -79,7 +80,7 @@ export default async function CaseStudy({
       </section>
       {next && next.slug !== p.slug && (
         <section className="work-section studio-section">
-          <div className="studio-wrap next-project">
+          <div className="studio-wrap next-project" data-reveal="up">
             <Eyebrow>Next project</Eyebrow>
             <ProjectCard project={next} />
           </div>

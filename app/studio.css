@@ -426,15 +426,155 @@
     margin-top: 35px
 }
 
-.project-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px 28px
+.project-carousel {
+    min-width: 0
 }
 
-.project-grid>article:nth-child(even),
-.project-grid>div:nth-child(even) {
-    padding-top: 36px
+.project-rail-toolbar,
+.project-rail-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.project-rail-toolbar {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line)
+}
+
+.project-rail-count,
+.project-rail-hint {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase
+}
+
+.project-rail-hint {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-right: 10px
+}
+
+.project-rail-navigation button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #9baaba;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--deep);
+    font-size: 23px;
+    cursor: pointer;
+    transition: background .2s, color .2s, opacity .2s
+}
+
+.project-rail-navigation button:hover:not(:disabled) {
+    background: var(--deep);
+    color: var(--paper)
+}
+
+.project-rail-navigation button:disabled {
+    opacity: .3;
+    cursor: default
+}
+
+.project-rail {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 68px 4px 32px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ochre) var(--line)
+}
+
+.project-rail:focus-visible {
+    outline: 2px solid var(--antique);
+    outline-offset: 6px
+}
+
+.project-rail::-webkit-scrollbar {
+    height: 5px
+}
+
+.project-rail::-webkit-scrollbar-track {
+    background: var(--line)
+}
+
+.project-rail::-webkit-scrollbar-thumb {
+    background: var(--ochre);
+    border-radius: 4px
+}
+
+.project-rail-list {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(20px, 2.4vw, 36px)
+}
+
+.project-rail-item {
+    --project-enter-y: -54px;
+    flex: 0 0 clamp(280px, 39vw, 520px);
+    min-width: 0;
+    scroll-snap-align: start;
+    transition: opacity .7s ease, transform .85s cubic-bezier(.22, 1, .36, 1)
+}
+
+.project-rail-item:nth-child(even) {
+    --project-enter-y: 54px
+}
+
+.project-rail[data-animated=true] .project-rail-item:not([data-visible=true]) {
+    opacity: 0;
+    transform: translateY(var(--project-enter-y))
+}
+
+.project-rail .project-card,
+.project-rail .project-link {
+    height: 100%
+}
+
+.project-rail .project-link {
+    display: flex;
+    flex-direction: column
+}
+
+.project-rail .project-info {
+    padding-bottom: 16px
+}
+
+@media(max-width:680px) {
+    .project-rail {
+        padding-top: 48px
+    }
+
+    .project-rail-item {
+        flex-basis: 86%;
+        --project-enter-y: -36px
+    }
+
+    .project-rail-item:nth-child(even) {
+        --project-enter-y: 36px
+    }
+
+    .project-rail-hint {
+        display: none
+    }
+}
+
+@media(pointer:coarse) {
+    .project-rail {
+        scroll-snap-type: x proximity
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .project-rail[data-animated=true] .project-rail-item:not([data-visible=true]) {
+        opacity: 1;
+        transform: none
+    }
 }
 
 .project-visual {
@@ -1296,11 +1436,6 @@
         font-size: 14px
     }
 
-    .project-grid>article:nth-child(even),
-    .project-grid>div:nth-child(even) {
-        padding-top: 0
-    }
-
     .service-detail.reverse .service-art {
         order: 0
     }
@@ -1356,7 +1491,6 @@
     .service-grid,
     .value-grid,
     .article-grid,
-    .project-grid,
     .stage-grid,
     .founder-grid,
     .footer-grid,
@@ -1371,10 +1505,6 @@
 
     .stage-number {
         margin-bottom: 15px
-    }
-
-    .project-grid {
-        gap: 36px
     }
 
     .founder-grid article {
@@ -1452,34 +1582,4 @@
 .analytics-consent button:last-child {
     background: transparent;
     color: var(--deep)
-}
-
-@supports(animation-timeline:view()) {
-
-    .studio-section>.studio-wrap,
-    .studio-wrap.studio-section {
-        animation: enter-section linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 22%
-    }
-
-    @keyframes enter-section {
-        from {
-            transform: translateY(14px);
-            opacity: .8
-        }
-
-        to {
-            transform: translateY(0);
-            opacity: 1
-        }
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-    .studio-section>.studio-wrap,
-    .studio-wrap.studio-section {
-        animation: none !important
-    }
 }

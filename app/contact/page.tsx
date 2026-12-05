@@ -26,20 +26,20 @@ export default async function Contact({
       <section className="studio-wrap studio-section contact-grid">
         <div>
           <Eyebrow>Start a conversation</Eyebrow>
-          <h2>Tell us a little about what you have in mind.</h2>
+          <h2 data-reveal="up">Tell us a little about what you have in mind.</h2>
           <Enquiry
             services={services.map(({ slug, name }) => ({ slug, name }))}
             initial={service}
           />
         </div>
-        <aside>
+        <aside data-reveal="fade">
           <Eyebrow>Direct contact</Eyebrow>
           <h2>Prefer a direct conversation?</h2>
           <ContactLinks />
         </aside>
       </section>
       <section className="dark studio-section">
-        <div className="studio-wrap">
+        <div className="studio-wrap" data-reveal="up">
           <h2>From Curation to Elevation. Let’s make something meaningful.</h2>
         </div>
       </section>

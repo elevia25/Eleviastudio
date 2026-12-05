@@ -21,8 +21,8 @@ export default function Services() {
         description="From building a brand’s foundation to creating the content and campaigns that bring it to life, we connect the different parts of marketing through one thoughtful creative direction."
       />
       <section className="studio-wrap studio-section split">
-        <h2>A connected approach to building your brand.</h2>
-        <div>
+        <h2 data-reveal="up">A connected approach to building your brand.</h2>
+        <div data-reveal="fade">
           <p>
             A brand is experienced through every interaction — the way it looks,
             the way it speaks, the content it shares and the way it connects
@@ -53,7 +53,7 @@ export default function Services() {
               id={s.slug}
               className={"service-detail " + (i % 2 ? "reverse" : "")}
             >
-              <div className="service-art">
+              <div className="service-art" data-reveal="image">
                 {s.image ? (
                   <img
                     loading="lazy"
@@ -68,7 +68,7 @@ export default function Services() {
                   </div>
                 )}
               </div>
-              <div>
+              <div data-reveal="up">
                 <Eyebrow>
                   0{i + 1} — {s.name}
                 </Eyebrow>
@@ -87,8 +87,8 @@ export default function Services() {
         </div>
       </div>
       <section className="studio-wrap studio-section split">
-        <h2>One business. Multiple possibilities. One connected approach.</h2>
-        <div>
+        <h2 data-reveal="up">One business. Multiple possibilities. One connected approach.</h2>
+        <div data-reveal="fade">
           <p>
             Your brand strategy informs your communication. Your communication
             shapes your content. Your content supports your marketing. And your

@@ -40,11 +40,11 @@ export default function About() {
         image="/poster-01.jpeg"
       />
       <section className="studio-wrap studio-section split">
-        <div>
+        <div data-reveal="up">
           <Eyebrow>How it all started</Eyebrow>
           <h2>Every meaningful thing starts somewhere.</h2>
         </div>
-        <div>
+        <div data-reveal="fade">
           <p>
             Elevia began with a simple belief: good businesses deserve to be
             seen, understood and remembered.
@@ -71,8 +71,8 @@ export default function About() {
             eyebrow="Meet the founders"
             title="Two people. One creative direction."
           />
-          <div className="founder-grid">
-            <article>
+          <div className="founder-grid" data-reveal-group>
+            <article data-reveal="fade">
               <Image
                 loading="lazy"
                 src="/about/Ravi.jpeg"
@@ -85,7 +85,7 @@ export default function About() {
                 <p>I used to build systems. Now, I build brands.</p>
               </div>
             </article>
-            <article>
+            <article data-reveal="fade">
               <Image
                 loading="lazy"
                 src="/about/Khushi.jpeg"
@@ -106,10 +106,10 @@ export default function About() {
       </section>
       <section className="dark studio-section">
         <div className="studio-wrap split">
-          <h2>
+          <h2 data-reveal="up">
             Creativity gives an idea its wings. Strategy gives it direction.
           </h2>
-          <div>
+          <div data-reveal="fade">
             <p>
               We believe that creativity should have a purpose and strategy
               should leave room for imagination.
@@ -127,9 +127,9 @@ export default function About() {
           eyebrow="Our values"
           title="The things that shape the way we work."
         />
-        <div className="value-grid">
+        <div className="value-grid" data-reveal-group>
           {values.map(([t, d], i) => (
-            <article key={t}>
+            <article key={t} data-reveal="up">
               <span className="mini-label">0{i + 1}</span>
               <h3>{t}</h3>
               <p>{d}</p>
@@ -143,9 +143,9 @@ export default function About() {
             eyebrow="Our approach"
             title="Thoughtfully curated. Creatively executed. Meaningfully elevated."
           />
-          <div className="stage-grid light-stages">
+          <div className="stage-grid light-stages" data-reveal-group>
             {stages.map(([n, s, d], i) => (
-              <article key={n}>
+              <article key={n} data-reveal="up">
                 <span className="stage-number">0{i + 1}</span>
                 <h3>{n}</h3>
                 <strong>{s}</strong>

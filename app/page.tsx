@@ -42,7 +42,7 @@ export default function Home() {
     <>
       <section className="studio-hero dark">
         <div className="studio-wrap hero-grid">
-          <div className="hero-copy">
+          <div className="hero-copy" data-reveal="up">
             <Eyebrow>Branding • Strategy • Marketing • Growth</Eyebrow>
             <h1>
               We make brands
@@ -62,7 +62,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="hero-art">
+          <div className="hero-art" data-reveal="image">
             <div className="art-grid" />
             <div className="art-image">
               <img
@@ -90,9 +90,9 @@ export default function Home() {
       </section>
       <section className="studio-wrap studio-section" id="introducing">
         <Eyebrow>A little about our world</Eyebrow>
-        <div className="intro-grid">
-          <h2>Good stories deserve great storytelling.</h2>
-          <div>
+        <div className="intro-grid" data-reveal-group>
+          <h2 data-reveal="up">Good stories deserve great storytelling.</h2>
+          <div data-reveal="up">
             <p>
               Every business has something worth noticing. A story, an idea, a
               product or a perspective that deserves to reach the right people.
@@ -113,6 +113,7 @@ export default function Home() {
           <img
             loading="lazy"
             src="/poster-03.jpeg"
+            data-reveal="image"
             alt="Physical brand design from the Elevia portfolio"
           />
         </div>
@@ -124,9 +125,9 @@ export default function Home() {
           title="Everything has a role. Every detail has a purpose."
           description="A connected approach to building brands, creating meaningful communication and making marketing work harder for your business."
         />
-        <div className="service-grid">
+        <div className="service-grid" data-reveal-group>
           {services.map((s, i) => (
-            <article key={s.slug}>
+            <article key={s.slug} data-reveal="up">
               <Link href={"/services#" + s.slug}>
                 <div className="service-top">
                   <span>0{i + 1}</span>
@@ -159,7 +160,7 @@ export default function Home() {
         </div>
       </section>
       <section className="studio-wrap studio-section why-grid">
-        <div>
+        <div data-reveal="up">
           <Eyebrow>The thinking behind the work</Eyebrow>
           <h2>There’s thought behind every detail.</h2>
           <p>
@@ -169,9 +170,9 @@ export default function Home() {
             different.
           </p>
         </div>
-        <div className="why-list">
+        <div className="why-list" data-reveal-group>
           {why.map(([t, d], i) => (
-            <article key={t}>
+            <article key={t} data-reveal="fade">
               <span>0{i + 1}</span>
               <div>
                 <h3>{t}</h3>
@@ -189,9 +190,9 @@ export default function Home() {
               title="The stories behind the work are just as important."
               description="Every collaboration brings a different perspective. Here’s what working together has meant to the people behind the businesses."
             />
-            <div className="article-grid">
+            <div className="article-grid" data-reveal-group>
               {studio.testimonials.map((t, i) => (
-                <figure key={i}>
+                <figure key={i} data-reveal="fade">
                   <blockquote>{t.quote}</blockquote>
                   <figcaption>
                     {t.name} · {t.role}, {t.company}

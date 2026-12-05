@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 import { Header, Footer, JsonLd } from "../components/studio/shared";
 import { siteUrl, studio } from "../components/studio/data";
 import Analytics from "../components/studio/analytics";
+import SiteMotion from "../components/studio/site-motion";
 import "./globals.css";
 import "./studio.css";
+import "./motion.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Elevia Studio | Creative Branding & Marketing Agency",
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main id="main-content">{children}</main>
           <Footer />
+          <SiteMotion />
           <Analytics id={process.env.NEXT_PUBLIC_GA_ID} />
         </div>
         <JsonLd
