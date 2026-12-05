@@ -26,7 +26,7 @@ const services = [
   },
   {
     num: "05",
-    name: "Social Media Management",
+    name: "Social Media Marketing",
     desc: "Consistent, on-brand content that builds community and keeps your audience engaged every day.",
   },
   {

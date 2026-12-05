@@ -1,0 +1,136 @@
+/* Short feedback for controls; entrances are opt-in in SiteMotion. */
+.studio-site {
+    --motion-fast: 180ms;
+    --motion-ease: cubic-bezier(.22, 1, .36, 1)
+}
+
+.nav-inner nav a,
+.text-link,
+.footer-grid a,
+.contact-links a {
+    transition: color var(--motion-fast) ease
+}
+
+.nav-inner>nav a {
+    position: relative
+}
+
+.nav-inner>nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -7px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--motion-ease)
+}
+
+.nav-inner>nav a:focus-visible::after {
+    transform: scaleX(1)
+}
+
+.studio-button>span,
+.text-link>span,
+.service-icon,
+.round-link {
+    display: inline-block;
+    transition: transform 220ms var(--motion-ease), background var(--motion-fast) ease, color var(--motion-fast) ease
+}
+
+/* Preserve the circular project icon's centred layout. */
+.round-link {
+    display: grid
+}
+
+.studio-button {
+    transition: background var(--motion-fast) ease, color var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease)
+}
+
+.studio-button:not(:disabled):active {
+    transform: translateY(0)
+}
+
+.studio-button:not(:disabled):focus-visible>span,
+.text-link:focus-visible>span {
+    transform: translate(2px, -2px)
+}
+
+.chip-list a,
+.filters button,
+.mobile-nav nav a {
+    transition: background var(--motion-fast) ease, color var(--motion-fast) ease, border-color var(--motion-fast) ease
+}
+
+.service-grid article:focus-within {
+    background: white
+}
+
+.project-link:focus-visible .round-link {
+    background: var(--deep);
+    color: white
+}
+
+.enquiry-form input:not([type=checkbox]),
+.enquiry-form select,
+.enquiry-form textarea {
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease
+}
+
+.enquiry-form input:not([type=checkbox]):focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus {
+    border-color: var(--ochre);
+    box-shadow: 0 0 0 3px #b8860b14
+}
+
+.enquiry-form .form-success,
+.enquiry-form .form-error {
+    animation: feedback-appear 200ms ease-out
+}
+
+.mobile-nav[open] nav {
+    animation: menu-appear 160ms ease-out
+}
+
+@keyframes feedback-appear {
+    from { opacity: .45 }
+    to { opacity: 1 }
+}
+
+@keyframes menu-appear {
+    from { opacity: .4; translate: 0 -4px }
+    to { opacity: 1; translate: 0 0 }
+}
+
+@media(hover:hover) and (pointer:fine) {
+    .nav-inner>nav a:hover::after {
+        transform: scaleX(1)
+    }
+
+    .studio-button:not(:disabled):hover>span,
+    .text-link:hover>span {
+        transform: translate(2px, -2px)
+    }
+
+    .service-grid a:hover .service-icon {
+        transform: translateY(-3px)
+    }
+
+    .project-link:hover .round-link {
+        transform: translate(2px, -2px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .studio-button:hover,
+    .studio-button:active,
+    .studio-button>span,
+    .text-link>span,
+    .service-icon,
+    .round-link,
+    .project-link:hover .project-visual img,
+    .article-card a:hover img {
+        transform: none !important
+    }
+}

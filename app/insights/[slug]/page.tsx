@@ -54,13 +54,13 @@ export default async function Article({
   const url = siteUrl + "/insights/" + a.slug;
   return (
     <>
-      <article className="studio-wrap article-detail detail-top">
+      <article className="studio-wrap article-detail detail-top" data-reveal-group>
         <Breadcrumb section="Insights" href="/insights" title={a.title} />
         <Eyebrow>
           {a.category} · {readingTime(a)} min read
         </Eyebrow>
-        <h1>{a.title}</h1>
-        <p className="lead">{a.summary}</p>
+        <h1 data-reveal="up">{a.title}</h1>
+        <p className="lead" data-reveal="fade">{a.summary}</p>
         <p className="article-byline">
           By {a.author} · <time dateTime={a.date}>{a.date}</time>
           {a.updated !== a.date && (
@@ -72,6 +72,7 @@ export default async function Article({
         </p>
         <img
           className="article-hero-image"
+          data-reveal="image"
           src={a.image}
           alt="Elevia Studio portfolio creative materials"
         />
@@ -151,8 +152,8 @@ export default async function Article({
       </article>
       <section className="work-section studio-section">
         <div className="studio-wrap">
-          <h2>Related insights.</h2>
-          <div className="article-grid">
+          <h2 data-reveal="up">Related insights.</h2>
+          <div className="article-grid" data-reveal-group>
             {articles
               .filter((x) => x.slug !== slug)
               .slice(0, 3)

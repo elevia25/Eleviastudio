@@ -25,9 +25,10 @@ export default function Insights() {
         <section className="studio-wrap studio-section featured">
           <img
             src={featured.image}
+            data-reveal="image"
             alt="Elevia Studio creative materials"
           />
-          <div>
+          <div data-reveal="up">
             <Eyebrow>Featured article · {featured.category}</Eyebrow>
             <h2>{featured.title}</h2>
             <p>{featured.summary}</p>
@@ -37,7 +38,7 @@ export default function Insights() {
       )}
       <section className="work-section studio-section">
         <div className="studio-wrap">
-          <h2>Explore our perspectives.</h2>
+          <h2 data-reveal="up">Explore our perspectives.</h2>
           <Filters
             label="Filter insights"
             items={articles.map((a) => ({

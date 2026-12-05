@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ProjectRail from "./project-rail";
 import {
   articles,
   nav,
@@ -56,11 +57,11 @@ export function SectionHeading({
   description,
 }: {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   description?: string;
 }) {
   return (
-    <div className="section-intro">
+    <div className="section-intro" data-reveal="up">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2>{title}</h2>
       {description && <p>{description}</p>}
@@ -83,12 +84,12 @@ export function PageHero({
       <div
         className={"studio-wrap page-hero-inner" + (image ? " with-image" : "")}
       >
-        <div>
+        <div data-reveal="up">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1>{title}</h1>
           <p>{description}</p>
         </div>
-        {image && <img src={image} alt="Elevia Studio creative work" />}
+        {image && <img src={image} alt="Elevia Studio creative work" data-reveal="image" />}
       </div>
     </section>
   );
@@ -104,7 +105,7 @@ export function Cta({
 }) {
   return (
     <section className="dark cta-section">
-      <div className="studio-wrap cta-inner">
+      <div className="studio-wrap cta-inner" data-reveal="up">
         <div>
           <Eyebrow>Ready when you are</Eyebrow>
           <h2>{title}</h2>
@@ -175,7 +176,7 @@ export function Footer() {
   return (
     <footer className="studio-footer dark">
       <div className="studio-wrap">
-        <div className="footer-grid">
+        <div className="footer-grid" data-reveal="fade">
           <div>
             <Link href="/">
               <img
@@ -227,12 +228,17 @@ export function Approach() {
       <div className="studio-wrap">
         <SectionHeading
           eyebrow="How we see the bigger picture"
-          title="Many moving parts. One creative direction."
+          title={
+            <>
+              Many moving parts.<br />
+              One creative direction.
+            </>
+          }
           description="Building a brand takes more than one good idea. It takes a clear direction, consistent communication and creativity that brings everything together."
         />
-        <div className="stage-grid">
+        <div className="stage-grid" data-reveal-group>
           {stages.map(([name, sub, body], i) => (
-            <article key={name}>
+            <article key={name} data-reveal="up">
               <span className="stage-number">0{i + 1}</span>
               <h3>{name}</h3>
               <strong>{sub}</strong>
@@ -247,13 +253,14 @@ export function Approach() {
     </section>
   );
 }
-export function ProjectVisual({ project: p }: { project: Project }) {
+export function ProjectVisual({ project: p, reveal = false }: { project: Project; reveal?: boolean }) {
   return (
     <div
       className={
         "project-visual " + (p.image?.endsWith(".webp") ? "photo" : "")
       }
       style={{ background: p.background, color: p.foreground }}
+      data-reveal={reveal ? "image" : undefined}
     >
       <span className="project-code">{p.industry}</span>
       {p.image ? (
@@ -297,7 +304,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
 }
 export function ArticleCard({ article: a }: { article: Article }) {
   return (
-    <article className="article-card">
+    <article className="article-card" data-reveal="up">
       <Link href={"/insights/" + a.slug}>
         <div className="article-cover">
           <img
@@ -380,16 +387,17 @@ export function JsonLd({ data }: { data: object }) {
 }
 export function ProjectGrid() {
   return (
-    <div className="project-grid">
-      {projects.map((p) => (
-        <ProjectCard key={p.slug} project={p} />
-      ))}
-    </div>
+    <ProjectRail
+      items={projects.map((p) => ({
+        key: p.slug,
+        card: <ProjectCard project={p} />,
+      }))}
+    />
   );
 }
 export function ArticleGrid() {
   return (
-    <div className="article-grid">
+    <div className="article-grid" data-reveal-group>
       {articles.slice(0, 3).map((a) => (
         <ArticleCard key={a.slug} article={a} />
       ))}
