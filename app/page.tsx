@@ -48,11 +48,6 @@ export default function Home() {
               We make brands
               <br className="desktop-break" /> feel <em>inevitable.</em>
             </h1>
-            <p>
-              From shaping brand stories to creating content and campaigns that
-              turn heads, we bring strategy and creativity together to make
-              businesses more visible, more memorable and more meaningful.
-            </p>
             <div className="studio-actions">
               <Button href="/work" light>
                 Explore Our Work
