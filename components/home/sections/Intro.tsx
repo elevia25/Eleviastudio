@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import { Marquee } from "../Marquee";
 import styles from "../home.module.css";
@@ -12,7 +13,14 @@ export function Intro() {
           {marqueeWords.map((word) => (
             <Fragment key={word}>
               <span>{word}</span>
-              <span className={styles.italic}>✳</span>
+              <Image
+                className={styles.brandMarqueeIcon}
+                src="/favicon-32x32.png"
+                alt=""
+                width={32}
+                height={32}
+                unoptimized
+              />
             </Fragment>
           ))}
         </Marquee>

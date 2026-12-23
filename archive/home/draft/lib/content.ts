@@ -74,7 +74,7 @@ export const services = [
 export const numbers = [
   { value: "15+", label: "brands elevated", solid: false },
   { value: "300+", label: "reels made", solid: true },
-  { value: "6+", label: "websites & apps", solid: false },
+  { value: "10+", label: "websites & apps", solid: false },
 ];
 
 export const founder = {
