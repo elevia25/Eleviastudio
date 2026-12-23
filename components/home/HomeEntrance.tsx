@@ -1,50 +1,33 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import styles from "./home.module.css";
-
-const seenKey = "elevia-home-intro-seen";
-const reducedMotion = "(prefers-reduced-motion: reduce)";
 
 // Cover the hero before hydration. Release the cover if the client never takes over.
 const prepareIntro = `
 (() => {
-  const home = document.currentScript.parentElement;
-  try {
-    if (location.hash || matchMedia(${JSON.stringify(reducedMotion)}).matches ||
-        sessionStorage.getItem(${JSON.stringify(seenKey)})) return;
-    home.dataset.homeIntro = "pending";
-    setTimeout(() => {
-      if (home.dataset.homeIntro === "pending") delete home.dataset.homeIntro;
-    }, 4000);
-  } catch {}
+  const home = document.currentScript?.parentElement;
+  if (!home) return;
+  home.dataset.homeIntro = "pending";
+  setTimeout(() => {
+    if (home.dataset.homeIntro === "pending") delete home.dataset.homeIntro;
+  }, 4000);
 })();
 `;
 
 export function HomeEntrance({ children }: { children: ReactNode }) {
-  const homeRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const checked = useRef(false);
   const [phase, setPhase] = useState<"playing" | "revealing">();
-  const finish = () => setPhase("revealing");
+  const finish = useCallback(() => {
+    // Refreshing can restore a position below the hero. Keep explicit section links.
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+    setPhase("revealing");
+  }, []);
 
   useLayoutEffect(() => {
-    if (checked.current) return;
-    checked.current = true;
-
-    try {
-      if (!location.hash && !matchMedia(reducedMotion).matches && !sessionStorage.getItem(seenKey)) {
-        sessionStorage.setItem(seenKey, "1");
-        setPhase("playing");
-        return;
-      }
-    } catch {
-      // Keep Home usable if the browser blocks session storage.
-    }
-
-    homeRef.current?.removeAttribute("data-home-intro");
+    setPhase("playing");
   }, []);
 
   useLayoutEffect(() => {
@@ -57,7 +40,7 @@ export function HomeEntrance({ children }: { children: ReactNode }) {
     let active = true;
     let watchdog: number;
     const revealIfPlaying = () => {
-      if (active) setPhase("revealing");
+      if (active) finish();
     };
     const waitForProgress = () => {
       window.clearTimeout(watchdog);
@@ -75,10 +58,10 @@ export function HomeEntrance({ children }: { children: ReactNode }) {
       video.removeEventListener("timeupdate", waitForProgress);
       if (dialog.open) dialog.close();
     };
-  }, [phase]);
+  }, [finish, phase]);
 
   return (
-    <div ref={homeRef} className={styles.home} data-home-intro={phase} suppressHydrationWarning>
+    <div className={styles.home} data-home-intro={phase} suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: prepareIntro }} />
       {phase === "playing" && (
         <dialog

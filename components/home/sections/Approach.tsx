@@ -9,7 +9,7 @@ const steps = [
 const numbers = [
   ["15+", "brands elevated"],
   ["300+", "reels made"],
-  ["6+", "websites & apps"],
+  ["10+", "websites & apps"],
 ];
 
 export function Approach() {

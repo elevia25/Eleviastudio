@@ -1,24 +1,26 @@
+import Image from "next/image";
 import styles from "../home.module.css";
 
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="home-title">
-      <div className={styles.heroArt} aria-hidden="true">
-        <div className={styles.sandArch} />
-        <div className={styles.coralArch} />
-        <div className={styles.archOutline} />
-        <div className={styles.heroBadge}>
-          <svg viewBox="0 0 200 200" className={styles.badgeRing}>
-            <defs>
-              <path id="home-badge-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-            </defs>
-            <text>
-              <textPath href="#home-badge-ring">BRANDING ✳ STRATEGY ✳ CONTENT ✳ GROWTH ✳</textPath>
-            </text>
-          </svg>
-          <svg viewBox="0 0 40 40" className={styles.badgeArrow}>
-            <path d="M8 32 L32 8 M14 8 H32 V26" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-          </svg>
+      <div className={styles.heroArt}>
+        <div className={styles.sandArch}>
+          <div className={styles.archOutline}>
+            <Image
+              src="/poster-01.jpeg"
+              alt="Millet brand identity and packaging design"
+              fill
+              sizes="(max-width: 767px) 192px, (max-width: 1320px) 298px, 362px"
+            />
+          </div>
+        </div>
+        <div className={styles.coralArch}>
+          <p className={styles.archMessage}>
+            Good stories<br />
+            deserve great<br />
+            <span className={styles.italic}>storytelling.</span>
+          </p>
         </div>
       </div>
 
