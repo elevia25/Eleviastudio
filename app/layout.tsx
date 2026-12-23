@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Header, Footer, JsonLd } from "../components/studio/shared";
+import { Footer, JsonLd } from "../components/studio/shared";
 import { siteUrl, studio } from "../components/studio/data";
 import Analytics from "../components/studio/analytics";
 import SiteMotion from "../components/studio/site-motion";
+import { InteriorFooter } from "../components/home/InteriorFooter";
+import { Header } from "../components/studio/navigation/Header";
 import "./globals.css";
 import "./studio.css";
 import "./motion.css";
@@ -37,7 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </a>
           <Header />
           <main id="main-content">{children}</main>
-          <Footer />
+          <InteriorFooter><Footer /></InteriorFooter>
           <SiteMotion />
           <Analytics id={process.env.NEXT_PUBLIC_GA_ID} />
         </div>
